@@ -23,6 +23,8 @@ pipeline {
             passwordVariable: 'DH_TOKEN')]) {
           sh 'echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin'
           sh 'docker push $IMAGE:$BUILD_NUMBER'
+          sh 'docker tag $IMAGE:$BUILD_NUMBER $IMAGE:latest'
+          ollSsh 'docker push $IMAGE:latest'
         }
       }
     }
