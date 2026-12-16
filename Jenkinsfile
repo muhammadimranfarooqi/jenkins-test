@@ -1,6 +1,6 @@
 pipeline {
   agent any                          // run on any available machine
-  triggers { pollSCM('H/2 * * * *') }          // start when GitHub reports a push
+  triggers { pollSCM('H/2 * * * *') }          //makes jenkins check github every two minutes
   environment {
     IMAGE = 'muhammadimranfarooqi/devops'
   }
