@@ -1,6 +1,6 @@
 pipeline {
   agent any                          // run on any available machine
-  triggers { githubPush() }          // start when GitHub reports a push
+  triggers { pollSCM('H/2 * * * *') }          // start when GitHub reports a push
   environment {
     IMAGE = 'muhammadimranfarooqi/devops'
   }
@@ -24,7 +24,7 @@ pipeline {
           sh 'echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin'
           sh 'docker push $IMAGE:$BUILD_NUMBER'
           sh 'docker tag $IMAGE:$BUILD_NUMBER $IMAGE:latest'
-          ollSsh 'docker push $IMAGE:latest'
+          sh 'docker push $IMAGE:latest'
         }
       }
     }
